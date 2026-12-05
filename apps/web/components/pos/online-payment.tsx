@@ -20,13 +20,13 @@ import { fromMinorUnits } from "@/lib/money-units";
 
 declare global {
   interface Window {
-    OrderRestroNative?: { openExternal?: (url: string) => void };
+    UptowareNative?: { openExternal?: (url: string) => void };
   }
 }
 
 /** In the Android app the page opens in the phone's browser; elsewhere in a new tab. */
 function openPaymentPage(url: string) {
-  const native = typeof window === "undefined" ? undefined : window.OrderRestroNative;
+  const native = typeof window === "undefined" ? undefined : window.UptowareNative;
   if (native?.openExternal) native.openExternal(url);
   else window.open(url, "_blank", "noopener,noreferrer");
 }
@@ -85,7 +85,7 @@ export function OnlinePayment({ orderId, branchId, disabled }: { orderId: string
 
       {!pay || pay.status === "EXPIRED" || pay.status === "FAILED" ? (
         <>
-          <p className="text-xs text-muted-foreground">{translate("Makes a {name} page for the amount still due on this bill. The customer pays there; card details never reach OrderRestro.", { name: active.name })}</p>
+          <p className="text-xs text-muted-foreground">{translate("Makes a {name} page for the amount still due on this bill. The customer pays there; card details never reach Uptoware.", { name: active.name })}</p>
           {active.requiresCustomerPhone && (
             <div className="flex flex-col gap-1">
               <Label htmlFor="gw-phone" className="text-xs">{translate("Customer phone (required by {name})", { name: active.name })}</Label>

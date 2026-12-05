@@ -15,8 +15,8 @@ export interface DisplayLine {
 
 export type DisplayState = DisplayStateDto;
 
-const CHANNEL = "orderrestro-customer-display";
-const KEY = "orderrestro.displayTerminal";
+const CHANNEL = "Uptoware-customer-display";
+const KEY = "Uptoware.displayTerminal";
 
 export function getDisplayTerminal(): { id: string; branchId: string; name?: string } | null {
   try {

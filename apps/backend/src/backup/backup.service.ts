@@ -571,7 +571,7 @@ export class BackupService {
   private async runBackup(config: EffectiveConfig, record: Backup) {
     let workDir: string | undefined;
     try {
-      workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'orderrestro-backup-'));
+      workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'Uptoware-backup-'));
       const timestamp =
         record.createdAt.toISOString().replace(/[:.]/g, '-') + '-' + record.id;
       const dbDumpPath = path.join(workDir, 'db.dump');
@@ -806,7 +806,7 @@ export class BackupService {
       entityId: 'local',
     });
     const workDir = await fs.mkdtemp(
-      path.join(os.tmpdir(), 'orderrestro-export-'),
+      path.join(os.tmpdir(), 'Uptoware-export-'),
     );
     try {
       const dbDumpPath = path.join(workDir, 'db.dump');
@@ -898,7 +898,7 @@ export class BackupService {
 
     const s3 = this.s3Client(config);
     const workDir = await fs.mkdtemp(
-      path.join(os.tmpdir(), 'orderrestro-restore-'),
+      path.join(os.tmpdir(), 'Uptoware-restore-'),
     );
     const dbDumpPath = path.join(workDir, 'db.dump');
     const uploadsArchivePath = path.join(workDir, 'uploads.tar.gz');

@@ -334,7 +334,7 @@ function GeneralSettingsForm({
                 </button>
               )}
               <p className="text-xs text-muted-foreground">
-                {t("Shows in the app sidebar and login screen instead of the OrderRestro mark. Square, at least 256×256px, PNG with a transparent background works best.")}
+                {t("Shows in the app sidebar and login screen instead of the Uptoware mark. Square, at least 256×256px, PNG with a transparent background works best.")}
               </p>
             </div>
           </div>
@@ -686,7 +686,7 @@ function GeneralSettingsForm({
         </form>
       </Card>
 
-      <p className="text-xs text-muted-foreground">{t("Nodedr OrderRestro is free software under the GNU AGPL-3.0. The source code of the version you are using is available to every user of this service at")} <a
+      <p className="text-xs text-muted-foreground">{t("Uptoware Restaurant is free software under the GNU AGPL-3.0. The source code of the version you are using is available to every user of this service at")} <a
           className="underline"
           href="https://github.com/Raktim94/nodedr-restaurant-pos"
           target="_blank"

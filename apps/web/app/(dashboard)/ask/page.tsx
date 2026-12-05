@@ -114,10 +114,10 @@ interface MessageItem {
   parts: ChatMessagePart[];
 }
 
-const STORAGE_KEY_THREADS = "orderrestro_chat_threads_v5";
-const STORAGE_KEY_MESSAGES_PREFIX = "orderrestro_chat_msgs_v5_";
-const STORAGE_KEY_SIDEBAR = "orderrestro_chat_sidebar_open_v5";
-const STORAGE_KEY_ACTIVE_THREAD = "orderrestro_active_thread_id_v5";
+const STORAGE_KEY_THREADS = "Uptoware_chat_threads_v5";
+const STORAGE_KEY_MESSAGES_PREFIX = "Uptoware_chat_msgs_v5_";
+const STORAGE_KEY_SIDEBAR = "Uptoware_chat_sidebar_open_v5";
+const STORAGE_KEY_ACTIVE_THREAD = "Uptoware_active_thread_id_v5";
 
 const providers = [
   {
@@ -854,7 +854,7 @@ export default function AskAssistantPage() {
                   src="/ai-mascot.png"
                   width={80}
                   height={53}
-                  alt={translate("OrderRestro Chef Robot")}
+                  alt={translate("Uptoware Chef Robot")}
                   className="w-full h-full object-contain pixelated"
                 />
               </div>
@@ -984,12 +984,12 @@ export default function AskAssistantPage() {
                             src="/ai-mascot.png"
                             width={32}
                             height={21}
-                            alt={translate("OrderRestro Assistant")}
+                            alt={translate("Uptoware Assistant")}
                             className="h-8 w-8 object-contain pixelated shrink-0"
                           />
                           <div className="flex flex-col">
                             <span className="text-sm font-bold text-foreground leading-tight">
-                              {translate("OrderRestro Assistant")}
+                              {translate("Uptoware Assistant")}
                             </span>
                             <span className="text-[11px] text-muted-foreground">
                               {translate("Kitchen & Operations Copilot")}
@@ -1072,7 +1072,7 @@ export default function AskAssistantPage() {
                                       {part.actionTitle || translate("Run {command}?", { command: (part.command) ?? "" })}
                                     </ItemTitle>
                                     <ItemDescription className="text-xs">
-                                      {part.actionDescription || translate("Pushes actions to OrderRestro kitchen & menu records.")}
+                                      {part.actionDescription || translate("Pushes actions to Uptoware kitchen & menu records.")}
                                     </ItemDescription>
                                   </ItemContent>
                                   <ItemActions>

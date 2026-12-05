@@ -10,7 +10,7 @@ import type { BillPreviewDto } from '@nodedr-restaurant/types';
  */
 export function billShareSecret(appSecret: string): string {
   return createHmac('sha256', appSecret)
-    .update('orderrestro:bill-share:v1')
+    .update('Uptoware:bill-share:v1')
     .digest('hex');
 }
 

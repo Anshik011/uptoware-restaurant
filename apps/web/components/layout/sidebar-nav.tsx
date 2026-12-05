@@ -12,7 +12,7 @@ import { useNavBadges } from "@/hooks/use-nav-badges";
 import { NavDot } from "./nav-dot";
 import { NAV_GROUPS, NAV_ITEMS, type NavItem } from "./nav-items";
 
-const KEY = "orderrestro.nav.open";
+const KEY = "Uptoware.nav.open";
 
 function readOpen(): string[] {
   try {
