@@ -1,3 +1,4 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -172,6 +173,21 @@ async function bootstrap() {
   console.log(
     `Uptoware Restaurant API listening on :${port} (docs at /api/docs)`,
   );
+}
+
+let cachedHandler:
+  | ((req: IncomingMessage, res: ServerResponse) => void)
+  | null = null;
+
+export default async function handler(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  if (!cachedHandler) {
+    const app = await createNestApp();
+    cachedHandler = app.getHttpAdapter().getInstance();
+  }
+  return cachedHandler(req, res);
 }
 
 if (!process.env.VERCEL) {
