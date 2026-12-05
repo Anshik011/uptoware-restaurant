@@ -35,6 +35,7 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginDto>({ resolver: formResolver(loginSchema) });
 
@@ -159,8 +160,23 @@ export default function LoginPage() {
           <Button type="submit" className="mt-2 h-12 text-base" disabled={login.isPending}>
             {login.isPending ? t("login.signingIn") : t("signup.signIn")}
           </Button>
-          {demo?.demo && (
+          {demo?.demo ? (
             <Link href="/demo" className="inline-flex h-12 items-center justify-center rounded-lg border border-border text-base font-medium hover:bg-muted">{t("login.demo")}</Link>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              className="h-12 text-base"
+              disabled={login.isPending}
+              onClick={() => {
+                const demoCreds: LoginDto = { email: "owner@demo.local", password: "Password123!" };
+                setValue("email", demoCreds.email);
+                setValue("password", demoCreds.password);
+                onSubmit(demoCreds);
+              }}
+            >
+              1-Click Demo Login
+            </Button>
           )}
         </form>
 
