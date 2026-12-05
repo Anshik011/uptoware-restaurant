@@ -183,11 +183,22 @@ export default async function handler(
   req: IncomingMessage,
   res: ServerResponse,
 ) {
-  if (!cachedHandler) {
-    const app = await createNestApp();
-    cachedHandler = app.getHttpAdapter().getInstance();
+  try {
+    if (!cachedHandler) {
+      const app = await createNestApp();
+      cachedHandler = app.getHttpAdapter().getInstance();
+    }
+    return cachedHandler(req, res);
+  } catch (err) {
+    console.error('VERCEL_HANDLER_ERROR:', err);
+    res.statusCode = 500;
+    res.setHeader('Content-Type', 'application/json');
+    res.end(
+      JSON.stringify({
+        error: err instanceof Error ? err.message : String(err),
+      }),
+    );
   }
-  return cachedHandler(req, res);
 }
 
 if (!process.env.VERCEL) {
