@@ -54,7 +54,6 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async rewrites() {
     return [
-      { source: "/api/:path*", destination: `${BACKEND_URL}/api/:path*` },
       // Realtime push (socket.io) goes through the same origin too: in
       // production only this web server is reachable, never the backend's
       // own port. socket.io starts with long-polling, which proxies fine.
