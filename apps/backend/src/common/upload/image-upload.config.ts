@@ -9,7 +9,9 @@ import { diskStorage, type FileFilterCallback } from 'multer';
 // docker-compose.yml) so uploaded menu photos survive container rebuilds,
 // the same way the Postgres volume survives them — see README/ARCHITECTURE.
 export function uploadsDir(): string {
-  const dir = process.env.UPLOADS_DIR ?? join(process.cwd(), 'uploads');
+  const dir =
+    process.env.UPLOADS_DIR ??
+    (process.env.VERCEL ? '/tmp/uploads' : join(process.cwd(), 'uploads'));
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true });
   }

@@ -95,7 +95,7 @@ function resolveJwtSecret(): string {
   }
 }
 
-async function bootstrap() {
+export async function createNestApp(): Promise<NestExpressApplication> {
   process.env.JWT_SECRET = resolveJwtSecret();
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     rawBody: true, // signed aggregator webhooks are verified against the exact bytes received
@@ -161,10 +161,19 @@ async function bootstrap() {
     SwaggerModule.setup('api/docs', app, document);
   }
 
+  await app.init();
+  return app;
+}
+
+async function bootstrap() {
+  const app = await createNestApp();
   const port = process.env.PORT ?? 4000;
   await app.listen(port);
   console.log(
     `Uptoware Restaurant API listening on :${port} (docs at /api/docs)`,
   );
 }
-void bootstrap();
+
+if (!process.env.VERCEL) {
+  void bootstrap();
+}

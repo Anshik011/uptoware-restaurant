@@ -3,8 +3,9 @@ BEGIN;
 -- Only live or financially significant attempts need their order. Terminal
 -- attempts may already outlive it, including rows restored from older backups.
 CREATE OR REPLACE FUNCTION require_gateway_order() RETURNS trigger
-LANGUAGE plpgsql SET app.sync_origin = '__skip' AS $$
+LANGUAGE plpgsql AS $$
 BEGIN
+  PERFORM set_config('app.sync_origin', '__skip', true);
   IF NOT (NEW.status::text = ANY(TG_ARGV)) THEN RETURN NULL; END IF;
   IF TG_OP = 'UPDATE' AND OLD."orderId" = NEW."orderId"
      AND OLD.status::text = ANY(TG_ARGV) THEN RETURN NULL; END IF;
